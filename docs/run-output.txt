@@ -1,0 +1,268 @@
+
+--- University Information System ---
+ 1. Add faculty
+ 2. Add institute to faculty
+ 3. Hire employee
+ 4. Appoint dean
+ 5. Assign research associate to institute
+ 6. Create project
+ 7. Add research associate to project
+ 8. Create course
+ 9. Assign lecturer to course
+10. Show report
+ 0. Exit
+Choice: 1
+Faculty name: Computer Sciences
+Added faculty "Computer Sciences"
+
+--- University Information System ---
+ 1. Add faculty
+ 2. Add institute to faculty
+ 3. Hire employee
+ 4. Appoint dean
+ 5. Assign research associate to institute
+ 6. Create project
+ 7. Add research associate to project
+ 8. Create course
+ 9. Assign lecturer to course
+10. Show report
+ 0. Exit
+Choice: 2
+Faculty name: Computer Sciences
+Institute name: Information Systems
+Institute address: Universitetskaya pl. 1, room 380
+Added institute "Information Systems" (Universitetskaya pl. 1, room 380) to faculty "Computer Sciences"
+
+--- University Information System ---
+ 1. Add faculty
+ 2. Add institute to faculty
+ 3. Hire employee
+ 4. Appoint dean
+ 5. Assign research associate to institute
+ 6. Create project
+ 7. Add research associate to project
+ 8. Create course
+ 9. Assign lecturer to course
+10. Show report
+ 0. Exit
+Choice: 3
+Kind (a - administrative, r - research associate, l - lecturer): a
+Social security number: 100
+Name: Anna Petrova
+E-mail: petrova@vsu.ru
+Hired #100 Anna Petrova <petrova@vsu.ru> [administrative]. Number of employees: 1
+
+--- University Information System ---
+ 1. Add faculty
+ 2. Add institute to faculty
+ 3. Hire employee
+ 4. Appoint dean
+ 5. Assign research associate to institute
+ 6. Create project
+ 7. Add research associate to project
+ 8. Create course
+ 9. Assign lecturer to course
+10. Show report
+ 0. Exit
+Choice: 3
+Kind (a - administrative, r - research associate, l - lecturer): l
+Social security number: 101
+Name: Ivan Ivanov
+E-mail: ivanov@vsu.ru
+Field of study: software engineering
+Institute name: Information Systems
+Hired #101 Ivan Ivanov <ivanov@vsu.ru> [lecturer, software engineering]. Number of employees: 2
+
+--- University Information System ---
+ 1. Add faculty
+ 2. Add institute to faculty
+ 3. Hire employee
+ 4. Appoint dean
+ 5. Assign research associate to institute
+ 6. Create project
+ 7. Add research associate to project
+ 8. Create course
+ 9. Assign lecturer to course
+10. Show report
+ 0. Exit
+Choice: 3
+Kind (a - administrative, r - research associate, l - lecturer): r
+Social security number: 102
+Name: Petr Sidorov
+E-mail: sidorov@vsu.ru
+Field of study: machine learning
+Institute name: Information Systems
+Hired #102 Petr Sidorov <sidorov@vsu.ru> [research associate, machine learning]. Number of employees: 3
+
+--- University Information System ---
+ 1. Add faculty
+ 2. Add institute to faculty
+ 3. Hire employee
+ 4. Appoint dean
+ 5. Assign research associate to institute
+ 6. Create project
+ 7. Add research associate to project
+ 8. Create course
+ 9. Assign lecturer to course
+10. Show report
+ 0. Exit
+Choice: 4
+Faculty name: Computer Sciences
+Social security number: 101
+Ivan Ivanov is now the dean of faculty "Computer Sciences"
+
+--- University Information System ---
+ 1. Add faculty
+ 2. Add institute to faculty
+ 3. Hire employee
+ 4. Appoint dean
+ 5. Assign research associate to institute
+ 6. Create project
+ 7. Add research associate to project
+ 8. Create course
+ 9. Assign lecturer to course
+10. Show report
+ 0. Exit
+Choice: 6
+Project name: System Dynamics
+Start date (YYYY-MM-DD): 2026-09-01
+End date (YYYY-MM-DD): 2027-06-30
+Created project "System Dynamics" (2026-09-01 .. 2027-06-30), status: ACTIVE
+
+--- University Information System ---
+ 1. Add faculty
+ 2. Add institute to faculty
+ 3. Hire employee
+ 4. Appoint dean
+ 5. Assign research associate to institute
+ 6. Create project
+ 7. Add research associate to project
+ 8. Create course
+ 9. Assign lecturer to course
+10. Show report
+ 0. Exit
+Choice: 7
+Social security number: 102
+Project name: System Dynamics
+Hours: 200
+Petr Sidorov joined project "System Dynamics" (2026-09-01 .. 2027-06-30) for 200 h (total in projects: 200 h)
+
+--- University Information System ---
+ 1. Add faculty
+ 2. Add institute to faculty
+ 3. Hire employee
+ 4. Appoint dean
+ 5. Assign research associate to institute
+ 6. Create project
+ 7. Add research associate to project
+ 8. Create course
+ 9. Assign lecturer to course
+10. Show report
+ 0. Exit
+Choice: 7
+Social security number: 101
+Project name: System Dynamics
+Hours: 120
+Ivan Ivanov joined project "System Dynamics" (2026-09-01 .. 2027-06-30) for 120 h (total in projects: 120 h)
+
+--- University Information System ---
+ 1. Add faculty
+ 2. Add institute to faculty
+ 3. Hire employee
+ 4. Appoint dean
+ 5. Assign research associate to institute
+ 6. Create project
+ 7. Add research associate to project
+ 8. Create course
+ 9. Assign lecturer to course
+10. Show report
+ 0. Exit
+Choice: 8
+Course ID: 1
+Course name: Information Systems Design
+Hours per week: 4
+Created course 1 "Information Systems Design", 4.0 h/week
+
+--- University Information System ---
+ 1. Add faculty
+ 2. Add institute to faculty
+ 3. Hire employee
+ 4. Appoint dean
+ 5. Assign research associate to institute
+ 6. Create project
+ 7. Add research associate to project
+ 8. Create course
+ 9. Assign lecturer to course
+10. Show report
+ 0. Exit
+Choice: 9
+Social security number: 101
+Course ID: 1
+Ivan Ivanov teaches course 1 "Information Systems Design", 4.0 h/week (weekly load 4.0 h)
+
+--- University Information System ---
+ 1. Add faculty
+ 2. Add institute to faculty
+ 3. Hire employee
+ 4. Appoint dean
+ 5. Assign research associate to institute
+ 6. Create project
+ 7. Add research associate to project
+ 8. Create course
+ 9. Assign lecturer to course
+10. Show report
+ 0. Exit
+Choice: 9
+Social security number: 102
+Error: Petr Sidorov is not a lecturer
+
+--- University Information System ---
+ 1. Add faculty
+ 2. Add institute to faculty
+ 3. Hire employee
+ 4. Appoint dean
+ 5. Assign research associate to institute
+ 6. Create project
+ 7. Add research associate to project
+ 8. Create course
+ 9. Assign lecturer to course
+10. Show report
+ 0. Exit
+Choice: 10
+=== Voronezh State University ===
+Number of employees: 3
+
+Structure:
+  faculty "Computer Sciences", dean: Ivan Ivanov
+    institute "Information Systems" (Universitetskaya pl. 1, room 380)
+      #101 Ivan Ivanov <ivanov@vsu.ru> [lecturer, software engineering]
+      #102 Petr Sidorov <sidorov@vsu.ru> [research associate, machine learning]
+
+Employees:
+  #100 Anna Petrova <petrova@vsu.ru> [administrative]
+  #101 Ivan Ivanov <ivanov@vsu.ru> [lecturer, software engineering]
+  #102 Petr Sidorov <sidorov@vsu.ru> [research associate, machine learning]
+
+Projects:
+  project "System Dynamics" (2026-09-01 .. 2027-06-30), status: ACTIVE, total hours: 320
+    Petr Sidorov: 200 h
+    Ivan Ivanov: 120 h
+
+Courses:
+  course 1 "Information Systems Design", 4.0 h/week
+    lecturer: Ivan Ivanov (weekly load 4.0 h)
+
+--- University Information System ---
+ 1. Add faculty
+ 2. Add institute to faculty
+ 3. Hire employee
+ 4. Appoint dean
+ 5. Assign research associate to institute
+ 6. Create project
+ 7. Add research associate to project
+ 8. Create course
+ 9. Assign lecturer to course
+10. Show report
+ 0. Exit
+Choice: 0
+Bye.

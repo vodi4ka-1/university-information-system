@@ -1,0 +1,36 @@
+@startuml
+title Диаграмма последовательностей прецедента «Включить научного сотрудника в проект»
+actor "Научный сотрудник\n(руководитель проекта)" as User
+participant ":Main" as M
+participant "university :University" as U
+participant "researcher :ResearchAssociate" as R
+participant "project :Project" as P
+participant "participation :Participation" as PA
+
+User -> M : пункт меню 7
+activate M
+M -> M : addToProject()
+activate M
+M -> U : findEmployee(ssNo)
+U --> M : researcher
+M -> U : findProject(name)
+U --> M : project
+alt проект не найден
+  M --> User : Error: Project not found
+else проект найден
+  M -> R : joinProject(project, hours)
+  activate R
+  create PA
+  R -> PA : Participation(researcher, project, hours)
+  R -> P : addParticipation(participation)
+  R --> M : participation
+  deactivate R
+  M -> PA : getHours()
+  PA --> M : hours
+  M -> R : getTotalProjectHours()
+  R --> M : total
+  M --> User : сообщение об участии в проекте
+end
+deactivate M
+deactivate M
+@enduml

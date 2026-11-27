@@ -1,0 +1,90 @@
+@startuml
+skinparam classAttributeIconSize 0
+hide empty members
+title Университетская информационная система: диаграмма классов (проектная модель)
+
+class University {
+  - name : String
+  + addFaculty(name : String) : Faculty
+  + hireAdministrative(ssNo : int, name : String, email : String) : AdministrativeEmployee
+  + hireResearcher(ssNo : int, name : String, email : String, field : String, institute : Institute) : ResearchAssociate
+  + hireLecturer(ssNo : int, name : String, email : String, field : String, institute : Institute) : Lecturer
+  + appointDean(faculty : Faculty, employee : Employee)
+  + createProject(name : String, start : LocalDate, end : LocalDate) : Project
+  + createCourse(id : int, name : String, hours : float) : Course
+  + findFaculty(name : String) : Faculty
+  + findInstitute(name : String) : Institute
+  + findEmployee(ssNo : int) : Employee
+  + findProject(name : String) : Project
+  + findCourse(id : int) : Course
+  + printReport(out : PrintStream, today : LocalDate)
+}
+class Faculty {
+  - name : String
+  + addInstitute(name : String, address : String) : Institute
+  + findInstitute(name : String) : Institute
+  + setDean(dean : Employee)
+  + getDean() : Employee
+}
+class Institute {
+  - name : String
+  - address : String
+  ~ addMember(researcher : ResearchAssociate)
+}
+abstract class Employee {
+  - ssNo : int
+  - name : String
+  - email : String
+  - {static} counter : int
+  + {static} getCounter() : int
+  + {abstract} getRole() : String
+}
+class AdministrativeEmployee
+class ResearchAssociate {
+  - fieldOfStudy : String
+  + assignTo(institute : Institute)
+  + joinProject(project : Project, hours : int) : Participation
+  + getTotalProjectHours() : int
+}
+class Lecturer {
+  + teach(course : Course)
+  + getWeeklyLoad() : float
+}
+class Course {
+  - id : int
+  - name : String
+  - hours : float
+  ~ addLecturer(lecturer : Lecturer)
+}
+class Project {
+  - name : String
+  - start : LocalDate
+  - end : LocalDate
+  + getStatus(today : LocalDate) : ProjectStatus
+  + getTotalHours() : int
+  ~ addParticipation(participation : Participation)
+}
+class Participation {
+  - hours : int
+}
+enum ProjectStatus {
+  PLANNED
+  ACTIVE
+  FINISHED
+}
+
+University "1" *-- "1..*" Faculty : состоит из >
+Faculty "1" *-- "1..*" Institute : разделён на >
+University "1" o-- "*" Employee : employees
+University "1" o-- "*" Project
+University "1" o-- "*" Course
+Employee "1  +dean" -- "0..1" Faculty : leads >
+Employee <|-- AdministrativeEmployee
+Employee <|-- ResearchAssociate
+ResearchAssociate <|-- Lecturer
+Institute "1..*" o-- "1..*" ResearchAssociate : прикреплён <
+ResearchAssociate "1..*" -- "0..*" Project
+(ResearchAssociate, Project) .. Participation
+Lecturer "1..*" -- "1..*" Course : teaches >
+Project ..> ProjectStatus
+@enduml

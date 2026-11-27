@@ -1,0 +1,51 @@
+1
+Computer Sciences
+2
+Computer Sciences
+Information Systems
+Universitetskaya pl. 1, room 380
+3
+a
+100
+Anna Petrova
+petrova@vsu.ru
+3
+l
+101
+Ivan Ivanov
+ivanov@vsu.ru
+software engineering
+Information Systems
+3
+r
+102
+Petr Sidorov
+sidorov@vsu.ru
+machine learning
+Information Systems
+4
+Computer Sciences
+101
+6
+System Dynamics
+2026-09-01
+2027-06-30
+7
+102
+System Dynamics
+200
+7
+101
+System Dynamics
+120
+8
+1
+Information Systems Design
+4
+9
+101
+1
+9
+102
+10
+0

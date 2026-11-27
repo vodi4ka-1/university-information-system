@@ -1,0 +1,42 @@
+@startuml
+left to right direction
+skinparam packageStyle rectangle
+title Университетская информационная система: диаграмма прецедентов
+
+actor "Пользователь" as User
+actor "Сотрудник\nотдела кадров" as HR
+actor "Декан" as Dean
+actor "Научный сотрудник\n(руководитель проекта)" as RA
+User <|-- HR
+User <|-- Dean
+User <|-- RA
+
+rectangle "Университетская информационная система" {
+  usecase "Добавить факультет" as UC1
+  usecase "Добавить кафедру\nна факультет" as UC2
+  usecase "Принять сотрудника\nна работу" as UC3
+  usecase "Назначить декана" as UC4
+  usecase "Прикрепить научного\nсотрудника к кафедре" as UC5
+  usecase "Создать проект" as UC6
+  usecase "Включить научного\nсотрудника в проект" as UC7
+  usecase "Создать учебный курс" as UC8
+  usecase "Назначить преподавателя\nна курс" as UC9
+  usecase "Просмотреть отчёт\nпо университету" as UC10
+}
+HR --> UC1
+HR --> UC2
+HR --> UC3
+HR --> UC4
+HR --> UC5
+RA --> UC6
+RA --> UC7
+Dean --> UC8
+Dean --> UC9
+User --> UC10
+UC3 ..> UC5 : <<include>>
+note bottom of UC3
+  Научного сотрудника и преподавателя
+  нельзя принять, не прикрепив
+  хотя бы к одной кафедре
+end note
+@enduml

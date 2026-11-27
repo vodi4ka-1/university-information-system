@@ -1,0 +1,35 @@
+@startuml
+title Диаграмма активностей прецедента «Принять сотрудника на работу» (Main.hireEmployee)
+start
+:Ввести вид сотрудника (a / r / l);
+if (вид известен?) then (нет)
+  :Сообщить об ошибке;
+  stop
+else (да)
+endif
+:Ввести социальный код, имя, e-mail;
+if (административный?) then (да)
+  :University.hireAdministrative(ssNo, name, email);
+else (нет)
+  :Ввести область исследований и кафедру;
+  :University.findInstitute(name);
+  if (кафедра найдена?) then (нет)
+    :Сообщить об ошибке;
+    stop
+  else (да)
+  endif
+  if (преподаватель?) then (да)
+    :University.hireLecturer(ssNo, name, email, field, institute);
+  else (нет)
+    :University.hireResearcher(ssNo, name, email, field, institute);
+  endif
+  :ResearchAssociate.assignTo(institute);
+endif
+if (социальный код уже занят?) then (да)
+  :Сообщить об ошибке;
+  stop
+else (нет)
+endif
+:Вывести данные сотрудника и Employee.getCounter();
+stop
+@enduml

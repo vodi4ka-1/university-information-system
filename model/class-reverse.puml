@@ -1,0 +1,181 @@
+@startuml
+skinparam classAttributeIconSize 0
+skinparam linetype ortho
+hide empty members
+title Диаграмма классов, полученная обратным инжинирингом из кода (пакет university)
+
+class AdministrativeEmployee {
+  +AdministrativeEmployee(int, String, String)
+  +getRole() : String
+}
+
+class Course {
+  -id : int
+  -name : String
+  -hours : float
+  +Course(int, String, float)
+  ~addLecturer(Lecturer) : void
+  +getHours() : float
+  +getId() : int
+  +getLecturers() : List<Lecturer>
+  +getName() : String
+  +toString() : String
+}
+
+abstract class Employee {
+  -{static} counter : int
+  -ssNo : int
+  -name : String
+  -email : String
+  #Employee(int, String, String)
+  +{static} getCounter() : int
+  +getEmail() : String
+  +getName() : String
+  +{abstract} getRole() : String
+  +getSsNo() : int
+  +setEmail(String) : void
+  +setName(String) : void
+  +toString() : String
+}
+
+class Faculty {
+  -name : String
+  ~Faculty(String)
+  +addInstitute(String, String) : Institute
+  +findInstitute(String) : Institute
+  +getDean() : Employee
+  +getInstitutes() : List<Institute>
+  +getName() : String
+  +setDean(Employee) : void
+  +toString() : String
+}
+
+class Institute {
+  -name : String
+  -address : String
+  ~Institute(String, String)
+  ~addMember(ResearchAssociate) : void
+  +getAddress() : String
+  +getMembers() : List<ResearchAssociate>
+  +getName() : String
+  +toString() : String
+}
+
+class Lecturer {
+  +Lecturer(int, String, String, String, Institute)
+  +getCourses() : List<Course>
+  +getRole() : String
+  +getWeeklyLoad() : float
+  +teach(Course) : void
+}
+
+class Main {
+  -in : Scanner
+  +Main(University)
+  -addFaculty() : void
+  -addInstitute() : void
+  -addToProject() : void
+  -appointDean() : void
+  -ask(String) : String
+  -askEmployee() : Employee
+  -askFaculty() : Faculty
+  -askFloat(String) : float
+  -askInstitute() : Institute
+  -askInt(String) : int
+  -askResearcher() : ResearchAssociate
+  -assignLecturer() : void
+  -assignToInstitute() : void
+  -createCourse() : void
+  -createProject() : void
+  -hireEmployee() : void
+  ~loadDemoData() : void
+  +{static} main(String[]) : void
+  ~run() : void
+}
+
+class Participation {
+  -hours : int
+  +Participation(ResearchAssociate, Project, int)
+  +getHours() : int
+  +getProject() : Project
+  +getResearcher() : ResearchAssociate
+  +setHours(int) : void
+}
+
+class Project {
+  -name : String
+  -start : LocalDate
+  -end : LocalDate
+  +Project(String, LocalDate, LocalDate)
+  ~addParticipation(Participation) : void
+  +getEnd() : LocalDate
+  +getName() : String
+  +getParticipations() : List<Participation>
+  +getStart() : LocalDate
+  +getStatus(LocalDate) : ProjectStatus
+  +getTotalHours() : int
+  +toString() : String
+}
+
+enum ProjectStatus {
+  PLANNED
+  ACTIVE
+  FINISHED
+}
+
+class ResearchAssociate {
+  -fieldOfStudy : String
+  +ResearchAssociate(int, String, String, String, Institute)
+  +assignTo(Institute) : void
+  +getFieldOfStudy() : String
+  +getInstitutes() : List<Institute>
+  +getParticipations() : List<Participation>
+  +getRole() : String
+  +getTotalProjectHours() : int
+  +joinProject(Project, int) : Participation
+  +setFieldOfStudy(String) : void
+}
+
+class University {
+  -name : String
+  +University(String)
+  +addFaculty(String) : Faculty
+  +appointDean(Faculty, Employee) : void
+  -checkNewSsNo(int) : void
+  +createCourse(int, String, float) : Course
+  +createProject(String, LocalDate, LocalDate) : Project
+  +findCourse(int) : Course
+  +findEmployee(int) : Employee
+  +findFaculty(String) : Faculty
+  +findInstitute(String) : Institute
+  +findProject(String) : Project
+  +getCourses() : List<Course>
+  +getEmployees() : List<Employee>
+  +getFaculties() : List<Faculty>
+  +getName() : String
+  +getProjects() : List<Project>
+  +hireAdministrative(int, String, String) : AdministrativeEmployee
+  +hireLecturer(int, String, String, String, Institute) : Lecturer
+  +hireResearcher(int, String, String, String, Institute) : ResearchAssociate
+  +printReport(PrintStream, LocalDate) : void
+}
+
+Employee <|-- AdministrativeEmployee
+Course --> "*" Lecturer : lecturers
+Faculty --> "0..1" Employee : dean
+Faculty --> "*" Institute : institutes
+Institute --> "*" ResearchAssociate : members
+Lecturer --> "*" Course : courses
+ResearchAssociate <|-- Lecturer
+Main --> "0..1" University : university
+Participation --> "0..1" ResearchAssociate : researcher
+Participation --> "0..1" Project : project
+Project --> "*" Participation : participations
+ResearchAssociate --> "*" Institute : institutes
+ResearchAssociate --> "*" Participation : participations
+Employee <|-- ResearchAssociate
+University --> "*" Faculty : faculties
+University --> "*" Employee : employees
+University --> "*" Project : projects
+University --> "*" Course : courses
+@enduml

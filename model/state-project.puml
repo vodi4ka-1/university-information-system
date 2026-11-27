@@ -1,0 +1,21 @@
+@startuml
+title Диаграмма состояний объекта Project (прецеденты «Создать проект», «Включить научного сотрудника в проект»)
+hide empty description
+state c <<choice>>
+[*] --> c : University.createProject(name, start, end)\n[end >= start]
+c --> PLANNED : [today < start]
+c --> ACTIVE : [start <= today <= end]
+c --> FINISHED : [today > end]
+PLANNED --> ACTIVE : [today >= start]
+ACTIVE --> FINISHED : [today > end]
+PLANNED : joinProject(project, hours) / addParticipation(participation)
+ACTIVE : joinProject(project, hours) / addParticipation(participation)
+FINISHED : joinProject(project, hours) / addParticipation(participation)
+note right of ACTIVE
+  Состояние вычисляет метод
+  Project.getStatus(today)
+  и возвращает ProjectStatus.
+  Участников можно добавлять
+  в любом состоянии.
+end note
+@enduml
